@@ -141,3 +141,37 @@ h2 {
   font-size: 14px;
   border-top: 1px solid #e3dccd;
 }
+
+@media (max-width: 760px) {
+  /* Why: Give the photo its own row before it crowds the headline. */
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 24px;
+    gap: 28px;
+  }
+
+  /* Why: Keep the square photo inside narrow screens and cap its size on tablets. */
+  .hero-art {
+    width: min(100%, 420px);
+    height: auto;
+    align-self: center;
+  }
+
+  /* Why: Balance the heading across lines on smaller screens. */
+  h1 { text-wrap: balance; }
+}
+
+@media (max-width: 640px) {
+  /* Why: Keep the brand and navigation on separate lines on phones. */
+  .site-header { flex-direction: column; gap: 12px; padding: 20px 24px; }
+
+  /* Why: Wrap whole navigation links when space is limited. */
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+
+  /* Why: Use the navigation gap for equal spacing on both sides. */
+  nav a { margin-left: 0; padding-block: 8px; }
+
+  /* Why: Align the lower sections with the mobile hero. */
+  .coffees, .story, .visit, .site-footer { padding: 28px 24px; }
+}
